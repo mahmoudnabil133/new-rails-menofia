@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_18_120230) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_18_130830) do
   create_table "posts", force: :cascade do |t|
     t.string "content"
     t.datetime "created_at", null: false
@@ -22,6 +22,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_120230) do
     t.integer "age"
     t.datetime "created_at", null: false
     t.date "dob"
+    t.string "email"
     t.string "name"
     t.integer "phone"
     t.datetime "updated_at", null: false
