@@ -1,11 +1,10 @@
 class PostsController < ApplicationController
-  # your code goes here
+  before_action :set_post, only: [:show, :edit, :update, :destroy]
   def index
     @posts = Post.all
   end
 
   def show
-    @post = Post.find(params[:id])
   end
 
   def new 
@@ -19,26 +18,23 @@ class PostsController < ApplicationController
     if @post.save
       redirect_to @post, notice: "Post was successfully created."
     else
-      render :new
+      flash.now[:alert] = "Failed to create post. Please check the errors below."
+      render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    @post = Post.find(params[:id])
   end
 
-  def update
-    @post = Post.find(params[:id])
-    
+  def update    
     if @post.update(post_params)
       redirect_to @post, notice: "post updated successfully"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @post = Post.find(params[:id])
     @post.destroy
     redirect_to posts_path, notice: "Post was successfully deleted."
   end
@@ -47,5 +43,8 @@ class PostsController < ApplicationController
   def post_params
     params.require(:post).permit(:title, :content)
 
+  end
+  def set_post
+    @post = Post.find(params[:id])
   end
 end

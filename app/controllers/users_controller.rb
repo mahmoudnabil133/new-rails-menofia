@@ -1,11 +1,10 @@
 class UsersController < ApplicationController
-  # your code goes here
+  before_action :set_user, only: [:show, :edit, :update, :destroy]
   def index
     @users = User.all
   end
 
   def show
-    @user = User.find(params[:id])
   end
 
   def new 
@@ -19,26 +18,23 @@ class UsersController < ApplicationController
     if @user.save
       redirect_to @user, notice: "user was successfully created."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
   def edit
-    @user = User.find(params[:id])
   end
 
   def update
-    @user = User.find(params[:id])
     
     if @user.update(user_params)
       redirect_to @user, notice: "user updated successfully"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @user = User.find(params[:id])
     @user.destroy
     redirect_to users_path, notice: "user was successfully deleted."
   end
@@ -46,6 +42,9 @@ class UsersController < ApplicationController
   private 
   def user_params
     params.require(:user).permit(:name, :email, :dob, :phone)
+  end
 
+  def set_user
+    @user = User.find(params[:id])
   end
 end
