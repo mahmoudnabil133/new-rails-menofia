@@ -2,8 +2,10 @@
 
 one:
   title: MyString
-  content: MyString
+  body: MyString
+  creator: one
 
 two:
   title: MyString
-  content: MyString
+  body: MyString
+  creator: two

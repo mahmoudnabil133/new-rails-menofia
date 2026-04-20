@@ -1,6 +1,5 @@
 class User < ApplicationRecord
-  validates :name, presence: true
-  validates :email, presence: true, uniqueness: true
-  validates :dob, presence: true
-  validates :phone, presence: true, uniqueness: true
+  has_many :created_posts, class_name: 'Post', foreign_key: 'creator_id'
+  has_many :post_editors, dependent: :destroy
+  has_many :edited_posts, through: :post_editors, source: :post
 end
